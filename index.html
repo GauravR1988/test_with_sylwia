@@ -1,109 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <style>
-        .container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: #f0f0f0;
-        }
-        
-        .bubble {
-            position: relative;
-            border-radius: 50%;
-            margin: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
-        }
-        
-        .bubble-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.7; }
-            50% { transform: scale(1.05); opacity: 0.9; }
-            100% { transform: scale(1); opacity: 0.7; }
-        }
-        
-        .info-panel {
-            display: none;
-            position: absolute;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-            max-width: 300px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Tedsting for better world</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards, bounce 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px) scale(0.8); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #00f5d4, 0 0 20px #00bbf9, 0 0 30px #00bbf9;
+      }
+      to {
+        text-shadow: 0 0 20px #f72585, 0 0 40px #7209b7, 0 0 60px #3a0ca3;
+      }
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      to   { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="bubble" id="traffic" style="width: 150px; height: 150px; background: rgba(128,128,128,0.8);">
-            <div class="bubble-content">
-                <h3>Traffic</h3>
-                <p>30% CO₂</p>
-            </div>
-        </div>
-        
-        <div class="bubble" id="vehicle" style="width: 180px; height: 180px; background: rgba(128,128,128,0.9);">
-            <div class="bubble-content">
-                <h3>Vehicle</h3>
-                <p>59% CO₂</p>
-            </div>
-        </div>
-        
-        <div class="bubble" id="weather" style="width: 130px; height: 130px; background: rgba(128,128,128,0.7);">
-            <div class="bubble-content">
-                <h3>Weather</h3>
-                <p>25% CO₂</p>
-            </div>
-        </div>
-    </div>
+  <h1>Tedsting for better world</h1>
 
-    <div id="info-panel" class="info-panel"></div>
+  <script>
+    // Generate floating particles
+    function createParticle() {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      const size = Math.random() * 6 + 4; // size between 4–10px
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.animationDuration = `${Math.random() * 4 + 3}s`;
+      document.body.appendChild(particle);
 
-    <script>
-        const bubbleData = {
-            traffic: {
-                title: "Traffic Impact",
-                details: "• Idle time increases fuel usage\n• Stop-and-go: +30% CO₂\n• Peak hours worsen impact"
-            },
-            vehicle: {
-                title: "Vehicle Impact",
-                details: "• Vans: 3-4x higher CO₂\n• Fleet composition crucial\n• EVs reduce emissions by 59%"
-            },
-            weather: {
-                title: "Weather Impact",
-                details: "• Extends delivery times\n• Increases fuel consumption\n• Adds 20-25% more CO₂"
-            }
-        };
+      setTimeout(() => {
+        particle.remove();
+      }, 7000);
+    }
 
-        const bubbles = document.querySelectorAll('.bubble');
-        const infoPanel = document.getElementById('info-panel');
-
-        bubbles.forEach(bubble => {
-            bubble.addEventListener('mouseover', (e) => {
-                const data = bubbleData[e.currentTarget.id];
-                infoPanel.innerHTML = `<h3>${data.title}</h3><p>${data.details}</p>`;
-                infoPanel.style.display = 'block';
-                infoPanel.style.left = e.pageX + 20 + 'px';
-                infoPanel.style.top = e.pageY + 'px';
-            });
-
-            bubble.addEventListener('mouseout', () => {
-                infoPanel.style.display = 'none';
-            });
-        });
-    </script>
+    setInterval(createParticle, 150);
+  </script>
 </body>
 </html>
